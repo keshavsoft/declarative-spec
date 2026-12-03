@@ -1,0 +1,17 @@
+[
+  {
+    "columnName": "itemName",
+    "label": "Item Name",
+    "placeholder": "Enter item description"
+  },
+  {
+    "columnName": "category",
+    "label": "Category",
+    "placeholder": "Enter category"
+  },
+  {
+    "columnName": "baseUnit",
+    "label": "Base Unit",
+    "placeholder": "Enter base unit"
+  }
+]

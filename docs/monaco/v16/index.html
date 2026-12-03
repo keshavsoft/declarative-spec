@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Declarative Spec Studio · V12</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="./index.css" rel="stylesheet">
+</head>
+<body>
+    <main>
+        <!-- Bootstrap dark header with brand on the left and specification selector, yellow Render button, and Home link on the right. -->
+        <header id="studioHeader" class="py-2 text-bg-dark border-bottom" data-bs-theme="dark">
+            <div class="container-fluid px-3">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <a href="#" class="d-flex align-items-center text-white text-decoration-none order-1" aria-label="Bootstrap home">
+                        <i class="bi bi-bootstrap-fill fs-2" aria-hidden="true"></i>
+                    </a>
+                    <div class="d-flex flex-wrap align-items-center justify-content-lg-end gap-2 ms-lg-auto order-3 order-lg-2 spec-controls" aria-label="Specification controls">
+                        <label for="specKey" class="form-label mb-0 text-white small text-nowrap">Specifications</label>
+                        <select id="specKey" class="form-select form-select-sm text-bg-dark spec-select" aria-label="Select specification key">
+                            <option value="">Loading specification keys…</option>
+                        </select>
+                        <button id="renderButton" type="button" class="btn btn-warning btn-sm text-nowrap flex-shrink-0 px-3">
+                            <i class="bi bi-play-fill me-1" aria-hidden="true"></i>Render
+                        </button>
+                        <div class="spec-status-wrap text-lg-end">
+                            <span id="studioStatus" class="d-none" role="status"></span>
+                        </div>
+                    </div>
+                    <ul class="nav align-items-center mb-0 small order-2 order-lg-3">
+                        <li>
+                            <a href="#" class="nav-link text-secondary text-center py-0 px-2">
+                                <i class="bi bi-house fs-4 d-block mx-auto mb-1" aria-hidden="true"></i>
+                                Home
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <!-- Two Monaco editors remain side by side, matching the original V10 workspace. -->
+        <section class="container-fluid px-3 py-3">
+            <div class="row g-3">
+                <div class="col-12 col-lg-6">
+                    <div class="editor-panel">
+                        <div class="editor-heading">
+                            <div class="d-flex align-items-center gap-2">
+                                <strong>Spec JSON</strong>
+                                <span class="editor-badge">V8</span>
+                            </div>
+                            <a href="https://raw.githubusercontent.com/keshavsoft/declarative-spec/main/docs/json/v8/spec.json" target="_blank" rel="noopener noreferrer" class="link-primary text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1">
+                                Raw <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="editor-subbar">
+                            <i class="bi bi-github flex-shrink-0" aria-hidden="true"></i>
+                            <span class="text-truncate" title="https://raw.githubusercontent.com/keshavsoft/declarative-spec/main/docs/json/v8/spec.json">https://raw.githubusercontent.com/keshavsoft/declarative-spec/main/docs/json/v8/spec.json</span>
+                        </div>
+                        <div id="editor-left" class="editor-surface"></div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="editor-panel">
+                        <div class="editor-heading">
+                            <div class="d-flex align-items-center gap-2">
+                                <strong>Sample Data JSON</strong>
+                                <span class="editor-badge">Input</span>
+                            </div>
+                            <a href="./data/data.json" target="_blank" rel="noopener noreferrer" class="link-primary text-decoration-none small fw-semibold d-inline-flex align-items-center gap-1">
+                                Raw <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div class="editor-subbar">
+                            <i class="bi bi-file-earmark-code flex-shrink-0" aria-hidden="true"></i>
+                            <span class="text-truncate">data/data.json</span>
+                        </div>
+                        <div id="editor-right" class="editor-surface"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+    <script type="module" src="./js/index.js"></script>
+</body>
+</html>

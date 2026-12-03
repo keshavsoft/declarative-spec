@@ -1,0 +1,12 @@
+[
+    {
+        "event": "click",
+        "selector": "#renderId",
+        "action": "renderAction"
+    },
+    {
+        "event": "click",
+        "selector": "#renderButton",
+        "action": "renderAction"
+    }
+]
