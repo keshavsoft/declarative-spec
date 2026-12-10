@@ -11,11 +11,13 @@
     }
   </script>
   <title>declarative-spec — DOM Tag Specification Hub</title>
-  
+
   <!-- Google Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -42,22 +44,29 @@
       background-color: #09090b;
       color: #f4f4f5;
     }
-    code, pre, .font-mono {
+
+    code,
+    pre,
+    .font-mono {
       font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
     }
+
     .card-hover {
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
+
     .card-hover:hover {
       transform: translateY(-4px);
       box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.4);
     }
+
     .gradient-border-indigo {
       position: relative;
       background: linear-gradient(#18181b, #18181b) padding-box,
-                  linear-gradient(135deg, #6366f1, #818cf8, #a855f7) border-box;
+        linear-gradient(135deg, #6366f1, #818cf8, #a855f7) border-box;
       border: 2px solid transparent;
     }
+
     .bg-grid-pattern {
       background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
       background-size: 24px 24px;
@@ -65,7 +74,8 @@
   </style>
 </head>
 
-<body class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
+<body
+  class="bg-zinc-950 text-zinc-100 antialiased min-h-screen flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
 
   <!-- Navbar -->
   <nav class="border-b border-zinc-800 bg-zinc-900/90 backdrop-blur-md sticky top-0 z-50">
@@ -73,7 +83,8 @@
       <!-- Brand & Breadcrumbs -->
       <div class="flex items-center gap-2 shrink-0">
         <a href="./index.html" class="flex items-center gap-2 text-zinc-400 hover:text-zinc-200 transition">
-          <div class="w-7 h-7 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
+          <div
+            class="w-7 h-7 rounded-md bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white font-bold text-xs shadow-sm">
             <i class="bi bi-file-earmark-code"></i>
           </div>
           <span class="font-bold text-sm tracking-wider uppercase text-zinc-200">declarative-spec</span>
@@ -86,20 +97,33 @@
 
       <!-- Quick Links -->
       <div class="flex items-center gap-2 text-xs font-mono">
-        <a href="./monaco/" class="text-indigo-300 bg-indigo-950/80 border border-indigo-700/80 px-2.5 py-1 rounded font-bold hover:bg-indigo-900/80 transition flex items-center gap-1" title="All Monaco Studios">
+        <a href="./study/v1/"
+          class="text-indigo-300 bg-indigo-950/80 border border-indigo-700/80 px-2.5 py-1 rounded font-bold hover:bg-indigo-900/80 transition flex items-center gap-1"
+          title="study">
+          <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
+          <span>Study V1</span>
+        </a>
+        <a href="./monaco/"
+          class="text-indigo-300 bg-indigo-950/80 border border-indigo-700/80 px-2.5 py-1 rounded font-bold hover:bg-indigo-900/80 transition flex items-center gap-1"
+          title="All Monaco Studios">
           <span class="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse"></span>
           <span>Monaco Hub</span>
         </a>
-        <a href="./monaco/v5/" class="text-indigo-400 font-bold hover:text-white px-2 py-1 rounded transition">v5 (Latest)</a>
+        <a href="./monaco/v5/" class="text-indigo-400 font-bold hover:text-white px-2 py-1 rounded transition">v5
+          (Latest)</a>
         <a href="./monaco/v3/" class="text-zinc-400 hover:text-white px-2 py-1 rounded transition">v3</a>
         <a href="./monaco/v2/" class="text-zinc-400 hover:text-white px-2 py-1 rounded transition">v2</a>
         <a href="./monaco/v1/" class="text-zinc-400 hover:text-white px-2 py-1 rounded transition">v1</a>
-        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white p-1.5 transition ml-1 inline-flex items-center" title="NPM Package" aria-label="NPM Package">
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer"
+          class="text-zinc-400 hover:text-white p-1.5 transition ml-1 inline-flex items-center" title="NPM Package"
+          aria-label="NPM Package">
           <svg class="w-4 h-4 fill-current" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z" />
           </svg>
         </a>
-        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" class="text-zinc-400 hover:text-white p-1.5 transition inline-flex items-center" title="GitHub Repository" aria-label="GitHub Repository">
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"
+          class="text-zinc-400 hover:text-white p-1.5 transition inline-flex items-center" title="GitHub Repository"
+          aria-label="GitHub Repository">
           <i class="bi bi-github text-base"></i>
         </a>
       </div>
@@ -110,17 +134,20 @@
   <main class="flex-1 max-w-4xl mx-auto px-4 sm:px-6 py-12 flex flex-col items-center text-center">
 
     <!-- Status Pill -->
-    <div class="inline-flex items-center gap-2 bg-zinc-900 border border-indigo-800/60 text-indigo-400 px-3.5 py-1 rounded-full text-xs font-medium mb-6 shadow-sm">
+    <div
+      class="inline-flex items-center gap-2 bg-zinc-900 border border-indigo-800/60 text-indigo-400 px-3.5 py-1 rounded-full text-xs font-medium mb-6 shadow-sm">
       <span class="inline-block w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
       <span>Tier 2 • Pure HTML DOM Tag Specification Hub</span>
     </div>
 
     <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
-      The Story of <span class="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">declarative-spec</span>
+      The Story of <span
+        class="bg-gradient-to-r from-indigo-400 to-purple-300 bg-clip-text text-transparent">declarative-spec</span>
     </h1>
 
     <p class="text-base sm:text-lg text-zinc-400 max-w-2xl mb-8 leading-relaxed">
-      Pure, zero-dependency representations of HTML elements—decoupling tag names, CSS styling, and data interpolation tokens from JavaScript runtime frameworks.
+      Pure, zero-dependency representations of HTML elements—decoupling tag names, CSS styling, and data interpolation
+      tokens from JavaScript runtime frameworks.
     </p>
 
     <!-- Launch CTA -->
@@ -140,59 +167,80 @@
     <!-- Monaco Studios Hub Grid -->
     <section class="w-full my-8">
       <div class="text-left mb-5">
-        <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">Interactive Workspaces</span>
+        <span class="text-xs font-mono uppercase tracking-widest text-indigo-400 font-semibold">Interactive
+          Workspaces</span>
         <h2 class="text-2xl font-bold text-white mt-1">Monaco Studio Generations</h2>
         <p class="text-zinc-400 text-sm mt-1">Directly inspect specifications across every studio build.</p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left">
         <!-- V5 Card -->
-        <a href="./monaco/v5/" class="p-5 rounded-xl bg-zinc-900/80 border border-indigo-700/60 hover:border-indigo-500 hover:bg-zinc-900 transition flex flex-col justify-between group">
+        <a href="./monaco/v5/"
+          class="p-5 rounded-xl bg-zinc-900/80 border border-indigo-700/60 hover:border-indigo-500 hover:bg-zinc-900 transition flex flex-col justify-between group">
           <div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800/70 font-bold uppercase">v5 · Latest</span>
+            <span
+              class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-950 text-indigo-300 border border-indigo-800/70 font-bold uppercase">v5
+              · Latest</span>
             <h3 class="text-base font-bold text-white mt-3 group-hover:text-indigo-300 transition">V5 Studio</h3>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Minimalist precision explorer with single-selector instant Monaco editor inspection.</p>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Minimalist precision explorer with single-selector
+              instant Monaco editor inspection.</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-indigo-400">
+          <div
+            class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-indigo-400">
             <span>Launch V5 →</span>
             <span class="font-mono text-zinc-500 text-[11px]">/monaco/v5/</span>
           </div>
         </a>
 
         <!-- V3 Card -->
-        <a href="./monaco/v3/" class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition flex flex-col justify-between group">
+        <a href="./monaco/v3/"
+          class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition flex flex-col justify-between group">
           <div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-bold uppercase">v3 · Streamlined</span>
+            <span
+              class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 font-bold uppercase">v3 ·
+              Streamlined</span>
             <h3 class="text-base font-bold text-white mt-3 group-hover:text-indigo-300 transition">V3 Studio</h3>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Direct element selector with full-screen Monaco canvas and clean bindings.</p>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Direct element selector with full-screen Monaco
+              canvas and clean bindings.</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-indigo-400">
+          <div
+            class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-indigo-400">
             <span>Launch V3 →</span>
             <span class="font-mono text-zinc-500 text-[11px]">/monaco/v3/</span>
           </div>
         </a>
 
         <!-- V2 Card -->
-        <a href="./monaco/v2/" class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition flex flex-col justify-between group">
+        <a href="./monaco/v2/"
+          class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition flex flex-col justify-between group">
           <div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800/60 font-bold uppercase">v2 · DOM Render</span>
+            <span
+              class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-sky-950 text-sky-400 border border-sky-800/60 font-bold uppercase">v2
+              · DOM Render</span>
             <h3 class="text-base font-bold text-white mt-3 group-hover:text-sky-300 transition">V2 Studio</h3>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Dual-tab studio with spec code exploration and live compiled DOM mounting.</p>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Dual-tab studio with spec code exploration and live
+              compiled DOM mounting.</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-sky-400">
+          <div
+            class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-sky-400">
             <span>Launch V2 →</span>
             <span class="font-mono text-zinc-500 text-[11px]">/monaco/v2/</span>
           </div>
         </a>
 
         <!-- V1 Card -->
-        <a href="./monaco/v1/" class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition flex flex-col justify-between group">
+        <a href="./monaco/v1/"
+          class="p-5 rounded-xl bg-zinc-900/60 border border-zinc-800 hover:border-zinc-700 hover:bg-zinc-900 transition flex flex-col justify-between group">
           <div>
-            <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-bold uppercase">v1 · Classic</span>
+            <span
+              class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 font-bold uppercase">v1 ·
+              Classic</span>
             <h3 class="text-base font-bold text-white mt-3 group-hover:text-zinc-200 transition">V1 Studio</h3>
-            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">The foundational IDE interface showcasing raw spec definitions in Monaco tabs.</p>
+            <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">The foundational IDE interface showcasing raw spec
+              definitions in Monaco tabs.</p>
           </div>
-          <div class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-zinc-200">
+          <div
+            class="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-xs font-semibold text-zinc-400 group-hover:text-zinc-200">
             <span>Launch V1 →</span>
             <span class="font-mono text-zinc-500 text-[11px]">/monaco/v1/</span>
           </div>
@@ -201,18 +249,22 @@
     </section>
 
     <!-- The Story Article -->
-    <article class="w-full text-left bg-zinc-900/60 border border-zinc-800 rounded-xl p-6 sm:p-8 space-y-6 text-sm text-zinc-300 leading-relaxed shadow-md">
-      
+    <article
+      class="w-full text-left bg-zinc-900/60 border border-zinc-800 rounded-xl p-6 sm:p-8 space-y-6 text-sm text-zinc-300 leading-relaxed shadow-md">
+
       <div>
         <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
           <i class="bi bi-code-square text-indigo-400"></i>
           <span>What is a Tag Specification?</span>
         </h2>
         <p>
-          Before compiling an HTML element, every compiler needs to know three basic facts: What is the tag name? What attributes or CSS classes should it possess? And where does the child content go?
+          Before compiling an HTML element, every compiler needs to know three basic facts: What is the tag name? What
+          attributes or CSS classes should it possess? And where does the child content go?
         </p>
         <p class="pt-2">
-          In typical component frameworks, this is written inside JSX or HTML template strings. In <strong>declarative-spec</strong>, every tag is stored as a pure, serializable JSON node in <code class="text-indigo-300 font-mono">spec.json</code>.
+          In typical component frameworks, this is written inside JSX or HTML template strings. In
+          <strong>declarative-spec</strong>, every tag is stored as a pure, serializable JSON node in <code
+            class="text-indigo-300 font-mono">spec.json</code>.
         </p>
       </div>
 
@@ -225,10 +277,18 @@
           Each node in <code class="text-indigo-300 font-mono">spec.json</code> contains an immutable declarative shape:
         </p>
         <ul class="list-disc list-inside space-y-2 pt-2 text-zinc-400 font-mono text-xs">
-          <li><span class="text-zinc-200 font-semibold">tag:</span> The native HTML element name (<code class="text-zinc-300">table</code>, <code class="text-zinc-300">th</code>, <code class="text-zinc-300">td</code>, <code class="text-zinc-300">button</code>).</li>
-          <li><span class="text-zinc-200 font-semibold">attributes:</span> Standard serializable attributes such as <code class="text-zinc-300">class</code>, <code class="text-zinc-300">data-role</code>, <code class="text-zinc-300">type</code>.</li>
-          <li><span class="text-zinc-200 font-semibold">text / tokens:</span> Placeholder tokens like <code class="text-zinc-300">${columnName}</code> that compilers replace with row data during table/card generation.</li>
-          <li><span class="text-zinc-200 font-semibold">children:</span> An array of initial nested child tag objects.</li>
+          <li><span class="text-zinc-200 font-semibold">tag:</span> The native HTML element name (<code
+              class="text-zinc-300">table</code>, <code class="text-zinc-300">th</code>, <code
+              class="text-zinc-300">td</code>, <code class="text-zinc-300">button</code>).</li>
+          <li><span class="text-zinc-200 font-semibold">attributes:</span> Standard serializable attributes such as
+            <code class="text-zinc-300">class</code>, <code class="text-zinc-300">data-role</code>, <code
+              class="text-zinc-300">type</code>.
+          </li>
+          <li><span class="text-zinc-200 font-semibold">text / tokens:</span> Placeholder tokens like <code
+              class="text-zinc-300">${columnName}</code> that compilers replace with row data during table/card
+            generation.</li>
+          <li><span class="text-zinc-200 font-semibold">children:</span> An array of initial nested child tag objects.
+          </li>
         </ul>
       </div>
 
@@ -238,7 +298,7 @@
           <span>Blueprint Example</span>
         </h2>
         <div class="bg-zinc-950 border border-zinc-800 rounded-lg p-4 font-mono text-xs text-zinc-300 overflow-x-auto">
-<pre>{
+          <pre>{
   "buildHeader": {
     "tag": "thead",
     "attributes": {
@@ -261,13 +321,15 @@
     </article>
 
     <!-- Navigation / Quick Jump Back -->
-    <div class="w-full mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
+    <div
+      class="w-full mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 font-mono">
       <div class="flex items-center gap-2">
         <i class="bi bi-tag text-indigo-400"></i>
         <span>declarative-spec v1.2.1</span>
       </div>
       <div class="flex items-center gap-3">
-        <a href="./monaco/" class="text-indigo-400 hover:text-indigo-300 transition flex items-center gap-1 font-semibold">
+        <a href="./monaco/"
+          class="text-indigo-400 hover:text-indigo-300 transition flex items-center gap-1 font-semibold">
           <span>All Monaco Studios (v1, v2, v3, v5)</span>
           <i class="bi bi-arrow-right"></i>
         </a>
@@ -281,13 +343,15 @@
     <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p>&copy; 2026 KeshavSoft. Released under the MIT License.</p>
       <div class="flex items-center gap-4">
-        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300 transition inline-flex items-center gap-1.5">
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer"
+          class="hover:text-zinc-300 transition inline-flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z" />
           </svg>
           <span>NPM</span>
         </a>
-        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-300 transition inline-flex items-center gap-1.5">
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"
+          class="hover:text-zinc-300 transition inline-flex items-center gap-1.5">
           <i class="bi bi-github"></i>
           <span>GitHub</span>
         </a>
