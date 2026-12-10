@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Table &amp; TR Template Flow — declarative-spec</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-braces"></i></span>
+        <span>declarative-spec</span>
+        <span class="brand-tag">Docs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../index.html">Story</a>
+        <a href="./table-template-flow.html" class="active">Templates</a>
+        <a href="./dollar-tokens.html">Placeholders</a>
+        <a href="./v8-variations.html">Components</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../../../monaco/" class="nav-monaco">
+          <i class="bi bi-code-square"></i>
+          <span>Monaco Studio</span>
+        </a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" title="NPM Package">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
+          <i class="bi bi-github"></i>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Story</a>
+      <span>/</span>
+      <span>Table &amp; TR Template Flow</span>
+    </div>
+
+    <div class="eyebrow">
+      <i class="bi bi-table"></i>
+      <span>Page 1 · Dynamic Table Assembly</span>
+    </div>
+    <h1>How a Single TR Template Builds Every Table Row</h1>
+    <p class="lead">
+      In <code class="inline-code">docs/json/v8/spec.json</code>, a table is split into a static outer shell
+      and small repeating templates. Each data record clones <code class="inline-code">buildBodyTr</code> and fills its
+      <code class="inline-code">&lt;td&gt;</code> cells dynamically.
+    </p>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>The Four Building Blocks in V8</h2>
+        <p>Every piece has a single job and mounts into a named <code class="inline-code">data-role</code> slot.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Spec Key</th>
+              <th>Tag</th>
+              <th>Placeholder Token</th>
+              <th>Role in Table Construction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline-code">tableSimple</code></td>
+              <td><code class="inline-code">div &gt; table</code></td>
+              <td>—</td>
+              <td>Provides <code class="inline-code">colgroup</code>, <code class="inline-code">thead &gt; tr</code>, and <code class="inline-code">tbody</code> slots.</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">buildColGroup</code></td>
+              <td><code class="inline-code">col</code></td>
+              <td><span class="token-pill">${width}</span></td>
+              <td>Repeats once per column inside <code class="inline-code">data-role="table-colgroup"</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">buildHeader</code></td>
+              <td><code class="inline-code">th</code></td>
+              <td><span class="token-pill">${columnName}</span></td>
+              <td>Repeats once per column inside <code class="inline-code">data-role="table-header-row"</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">buildBodyTr</code></td>
+              <td><code class="inline-code">tr</code></td>
+              <td>—</td>
+              <td>Row template cloned once per data record inside <code class="inline-code">data-role="table-body"</code>.</td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">buildBodyCell</code></td>
+              <td><code class="inline-code">td</code></td>
+              <td><span class="token-pill">${rowValue}</span></td>
+              <td>Cell template cloned for each column value inside the active <code class="inline-code">&lt;tr&gt;</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="grid-2">
+        <div class="code-box">
+          <div class="code-head">
+            <span>tableSimple Skeleton (v8/spec.json)</span>
+            <span>Container</span>
+          </div>
+          <pre>{
+  "tagName": "table",
+  "attributes": {
+    "class": "table table-hover table-striped align-middle border mb-0",
+    "id": "table-tag-id"
+  },
+  "children": [
+    { "tagName": "colgroup", "attributes": { "data-role": "table-colgroup" }, "children": [] },
+    { "tagName": "thead", "attributes": { "class": "table-dark", "data-role": "table-header" },
+      "children": [{ "tagName": "tr", "attributes": { "data-role": "table-header-row" }, "children": [] }]
+    },
+    { "tagName": "tbody", "attributes": { "data-role": "table-body" }, "children": [] }
+  ]
+}</pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>Row Action &amp; Special Cell Templates</span>
+            <span>Optional Cells</span>
+          </div>
+          <pre>{
+  "headerSerialCell": { "tagName": "th", "textContent": "#" },
+  "optionsButtonCell": {
+    "tagName": "td",
+    "children": [{ "tagName": "button", "textContent": "show", "attributes": { "class": "btn btn-primary btn-sm ks-btn-show" } }]
+  },
+  "optionsEditButtonCell": {
+    "tagName": "td",
+    "children": [{ "tagName": "button", "textContent": "Edit", "attributes": { "class": "btn btn-outline-primary btn-sm ks-btn-edit" } }]
+  },
+  "buttonCell": {
+    "tagName": "td",
+    "children": [{ "tagName": "button", "textContent": "${agg:count}", "attributes": { "class": "btn btn-primary btn-sm" } }]
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="callout">
+        <strong>Try it live:</strong> Open <a href="../../../monaco/v16/">Monaco Studio V16</a> or the
+        <a href="../../../monaco/">Monaco Hub</a> to inspect <code class="inline-code">tableSimple</code> and
+        <code class="inline-code">buildBodyTr</code> directly from <code class="inline-code">v8/spec.json</code>.
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="../index.html"><i class="bi bi-arrow-left"></i> Back to Story</a>
+      <a href="./dollar-tokens.html">Next: Placeholders <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="bi bi-braces" style="color:var(--accent);"></i>
+        <span>KeshavSoft · declarative-spec</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../../monaco/"><i class="bi bi-code-square"></i><span>Monaco</span></a>
+        <a href="../../../json/v8/spec.json" target="_blank" rel="noopener noreferrer"><i class="bi bi-filetype-json"></i><span>V8 JSON</span></a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i><span>GitHub</span></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

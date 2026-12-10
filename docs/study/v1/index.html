@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (!location.pathname.endsWith('/') && !location.pathname.split('/').pop().includes('.')) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+  <title>declarative-spec — Reusable JSON Templates for HTML</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark"><i class="bi bi-braces"></i></span>
+        <span>declarative-spec</span>
+        <span class="brand-tag">Docs</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./index.html" class="active">Story</a>
+        <a href="./pages/table-template-flow.html">Templates</a>
+        <a href="./pages/dollar-tokens.html">Placeholders</a>
+        <a href="./pages/v8-variations.html">Components</a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../../monaco/" class="nav-monaco">
+          <i class="bi bi-code-square"></i>
+          <span>Monaco Studio</span>
+        </a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" title="NPM Package">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" title="GitHub Repository">
+          <i class="bi bi-github"></i>
+          <span>GitHub</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <div class="eyebrow">
+        <i class="bi bi-stars"></i>
+        <span>JSON-to-HTML Blueprints</span>
+      </div>
+      <h1>One JSON Template. Endless Dynamic Rows.</h1>
+      <p class="lead">
+        <strong>declarative-spec</strong> is a lightweight, framework-free repository of reusable HTML blueprints
+        written in plain JSON. Instead of hardcoding markup inside JavaScript loops, you define a single template
+        with <span class="token-pill">${...}</span> placeholders—and let your data build every row, card, or form field.
+      </p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary" href="../../monaco/">
+          <i class="bi bi-play-fill"></i>
+          <span>Open Monaco Studio</span>
+        </a>
+        <a class="btn btn-secondary" href="./pages/table-template-flow.html">
+          <i class="bi bi-arrow-right-circle"></i>
+          <span>See How Templates Work</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Short Story -->
+    <section class="section">
+      <div class="section-head">
+        <h2>The Story Behind declarative-spec</h2>
+        <p>Think of a table: you design one row once, and your data stamps out every row automatically.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-badge">1 · The Challenge</span>
+          <h3>Repeated HTML in Code</h3>
+          <p style="font-size:14px; margin:0;">
+            Building tables or lists usually means concatenating HTML strings inside JavaScript loops, making styling
+            and structure hard to change later.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="step-badge">2 · The Blueprint</span>
+          <h3>One Reusable Template</h3>
+          <p style="font-size:14px; margin:0;">
+            <strong>declarative-spec</strong> captures one <code class="inline-code">&lt;tr&gt;</code> template and one
+            <code class="inline-code">&lt;td&gt;</code> cell with <span class="token-pill">${rowValue}</span> as pure JSON.
+          </p>
+        </div>
+
+        <div class="card">
+          <span class="step-badge">3 · The Magic</span>
+          <h3>Data Brings It to Life</h3>
+          <p style="font-size:14px; margin:0;">
+            Pass in 2 records or 200—each record clones the template, replaces every <code class="inline-code">$</code>
+            placeholder, and renders clean HTML.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Simple Visual Example -->
+    <section class="section">
+      <div class="grid-2">
+        <div class="code-box">
+          <div class="code-head">
+            <span>Row &amp; Cell Template</span>
+            <span>JSON Blueprint</span>
+          </div>
+          <pre>{
+  "buildBodyTr": {
+    "tagName": "tr",
+    "attributes": { "class": "align-middle" },
+    "children": []
+  },
+  "buildBodyCell": {
+    "tagName": "td",
+    "textContent": "${rowValue}",
+    "attributes": { "class": "py-3 px-3 text-secondary" }
+  }
+}</pre>
+        </div>
+
+        <div class="code-box">
+          <div class="code-head">
+            <span>Two Records Turned Into Rows</span>
+            <span>Generated HTML</span>
+          </div>
+          <pre>&lt;tbody&gt;
+  &lt;tr class="align-middle"&gt;
+    &lt;td class="py-3 px-3 text-secondary"&gt;Ravi&lt;/td&gt;
+    &lt;td class="py-3 px-3 text-secondary"&gt;Admin&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr class="align-middle"&gt;
+    &lt;td class="py-3 px-3 text-secondary"&gt;Meera&lt;/td&gt;
+    &lt;td class="py-3 px-3 text-secondary"&gt;Editor&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/tbody&gt;</pre>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top:16px;">
+        <strong>Why teams use it:</strong> Your structure and classes live in one JSON specification. Update a class or
+        attribute once, and every generated row across any renderer updates together.
+      </div>
+    </section>
+
+    <!-- Pages Directory Navigation -->
+    <section class="section">
+      <div class="section-head">
+        <h2>Continue Reading</h2>
+        <p>Dive deeper into templates, placeholders, and ready-to-use UI components.</p>
+      </div>
+
+      <div class="grid-3">
+        <a class="card-link" href="./pages/table-template-flow.html">
+          <div>
+            <span class="step-badge">Templates</span>
+            <h3>How Row Templates Work</h3>
+            <p style="font-size:13.5px; margin:0;">
+              Follow how a static table container and a repeating <code class="inline-code">&lt;tr&gt;</code> template
+              assemble a complete table.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Read Templates</span>
+            <i class="bi bi-arrow-right"></i>
+          </div>
+        </a>
+
+        <a class="card-link" href="./pages/dollar-tokens.html">
+          <div>
+            <span class="step-badge">Placeholders</span>
+            <h3>Dynamic <code class="inline-code">${...}</code> Fields</h3>
+            <p style="font-size:13.5px; margin:0;">
+              Learn how dollar placeholders bind column names, row values, widths, links, and IDs at render time.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Read Placeholders</span>
+            <i class="bi bi-arrow-right"></i>
+          </div>
+        </a>
+
+        <a class="card-link" href="./pages/v8-variations.html">
+          <div>
+            <span class="step-badge">Components</span>
+            <h3>Variations Beyond Tables</h3>
+            <p style="font-size:13.5px; margin:0;">
+              See how the same blueprint pattern scales to cards, lists, accordions, navigation headers, and forms.
+            </p>
+          </div>
+          <div class="card-footer">
+            <span>Read Components</span>
+            <i class="bi bi-arrow-right"></i>
+          </div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="bi bi-braces" style="color:var(--accent);"></i>
+        <span>KeshavSoft · declarative-spec</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../monaco/"><i class="bi bi-code-square"></i><span>Monaco Studio</span></a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i><span>GitHub</span></a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
