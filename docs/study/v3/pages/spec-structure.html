@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spec Structure &amp; Placeholders — declarative-spec</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-braces"></i></span>
+        <span>declarative-spec</span>
+        <span class="brand-tag">V3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="../story.html"><i class="bi bi-book"></i><span>Story</span></a>
+        <a href="./spec-structure.html" class="active"><i class="bi bi-braces-asterisk"></i><span>Structure</span></a>
+        <a href="./examples.html"><i class="bi bi-collection"></i><span>Examples</span></a>
+        <a href="./catalog.html"><i class="bi bi-grid"></i><span>Catalog</span></a>
+        <a href="./usages.html"><i class="bi bi-terminal"></i><span>Usage</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../../../monaco/" class="nav-monaco">
+          <i class="bi bi-code-square"></i>
+          <span>Monaco</span>
+        </a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" class="nav-icon" title="NPM Package" aria-label="NPM Package">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" class="nav-icon" title="GitHub Repository" aria-label="GitHub Repository">
+          <i class="bi bi-github" style="font-size:15px;"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="breadcrumb">
+      <a href="../index.html">Home</a>
+      <span>/</span>
+      <span>Structure</span>
+    </div>
+
+    <div class="eyebrow">
+      <i class="bi bi-braces-asterisk"></i>
+      <span>Short Notes on Blueprint Format</span>
+    </div>
+    <h1>How Each Spec Entry Is Structured</h1>
+    <p class="lead">
+      Every entry in <strong>declarative-spec</strong> follows a clean, predictable JSON shape with four optional
+      properties and <span class="token-pill">${...}</span> placeholders for dynamic values.
+    </p>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Core Properties</h2>
+        <p>Short notes on the four fields used across the entire catalogue.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Key</th>
+              <th>Type</th>
+              <th>Meaning</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code class="inline-code">tagName</code></td>
+              <td>String</td>
+              <td>HTML tag name for the element.</td>
+              <td><code class="inline-code">"table"</code>, <code class="inline-code">"tr"</code>, <code class="inline-code">"td"</code>, <code class="inline-code">"button"</code></td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">attributes</code></td>
+              <td>Object</td>
+              <td>Standard HTML attributes, IDs, roles, and Bootstrap classes.</td>
+              <td><code class="inline-code">{ "class": "btn btn-primary btn-sm" }</code></td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">textContent</code></td>
+              <td>String</td>
+              <td>Visible text or a <span class="token-pill">${...}</span> placeholder.</td>
+              <td><code class="inline-code">"${rowValue}"</code>, <code class="inline-code">"${columnName}"</code></td>
+            </tr>
+            <tr>
+              <td><code class="inline-code">children</code></td>
+              <td>Array</td>
+              <td>Nested child specs or <code class="inline-code">[]</code> for dynamic slots.</td>
+              <td><code class="inline-code">[ { "tagName": "input", ... } ]</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Common Placeholder Tokens</h2>
+        <p>Tokens can appear in <code class="inline-code">textContent</code> or inside any <code class="inline-code">attributes</code> value.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Placeholder</th>
+              <th>Used In</th>
+              <th>Short Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="token-pill">${columnName}</span></td>
+              <td><code class="inline-code">buildHeader</code>, <code class="inline-code">buildFooter</code>, <code class="inline-code">buildFormField</code></td>
+              <td>Inserts the column or field name into text, <code class="inline-code">id</code>, and <code class="inline-code">name</code>.</td>
+            </tr>
+            <tr>
+              <td><span class="token-pill">${rowValue}</span></td>
+              <td><code class="inline-code">buildBodyCell</code>, <code class="inline-code">buildOption</code></td>
+              <td>Holds the cell value or dropdown option value for each row.</td>
+            </tr>
+            <tr>
+              <td><span class="token-pill">${width}</span></td>
+              <td><code class="inline-code">buildColGroup</code></td>
+              <td>Binds column width on <code class="inline-code">&lt;col&gt;</code> elements.</td>
+            </tr>
+            <tr>
+              <td><span class="token-pill">${agg:count}</span></td>
+              <td><code class="inline-code">buttonCell</code></td>
+              <td>Displays an aggregate count inside a table cell button.</td>
+            </tr>
+            <tr>
+              <td><span class="token-pill">${id}</span>, <span class="token-pill">${title}</span>, <span class="token-pill">${content}</span></td>
+              <td><code class="inline-code">buildAccordionItem</code>, <code class="inline-code">buildCardBodyTemplate</code></td>
+              <td>Connects collapsible headings, panel IDs, and card text.</td>
+            </tr>
+            <tr>
+              <td><span class="token-pill">${href}</span>, <span class="token-pill">${class}</span>, <span class="token-pill">${label}</span></td>
+              <td><code class="inline-code">buildHeaderNavItemTemplate</code>, <code class="inline-code">buildMenuCardItemTemplate</code></td>
+              <td>Configures navigation links, icon classes, and button labels.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="../story.html"><i class="bi bi-arrow-left"></i> Previous: Story</a>
+      <a href="./examples.html">Next: Examples <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="bi bi-braces" style="color:var(--accent);"></i>
+        <span>KeshavSoft · declarative-spec</span>
+      </div>
+      <div class="footer-links">
+        <a href="../../"><i class="bi bi-grid"></i><span>Study Versions</span></a>
+        <a href="../../../monaco/"><i class="bi bi-code-square"></i><span>Monaco</span></a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i><span>GitHub</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../copy.js"></script>
+</body>
+
+</html>
