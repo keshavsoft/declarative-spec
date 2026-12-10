@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Understanding declarative-spec — Full Story</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark"><i class="bi bi-braces"></i></span>
+        <span>declarative-spec</span>
+        <span class="brand-tag">V2</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./story.html" class="active"><i class="bi bi-book"></i><span>Story</span></a>
+        <a href="./pages/table-template-flow.html"><i class="bi bi-table"></i><span>Templates</span></a>
+        <a href="./pages/dollar-tokens.html"><i class="bi bi-tag"></i><span>Placeholders</span></a>
+        <a href="./pages/v8-variations.html"><i class="bi bi-grid"></i><span>Components</span></a>
+        <a href="./pages/usage.html"><i class="bi bi-terminal"></i><span>Usage</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../../monaco/" class="nav-monaco">
+          <i class="bi bi-code-square"></i>
+          <span>Monaco</span>
+        </a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" class="nav-icon" title="NPM Package" aria-label="NPM Package">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" class="nav-icon" title="GitHub Repository" aria-label="GitHub Repository">
+          <i class="bi bi-github" style="font-size:15px;"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-story story-article">
+    <div class="breadcrumb">
+      <a href="./index.html">Home</a>
+      <span>/</span>
+      <span>Story</span>
+    </div>
+
+    <h1>Understanding declarative-spec</h1>
+    <p class="story-subtitle">Building HTML Interfaces Through JSON Blueprints</p>
+
+    <section>
+      <h2>1. Introduction – A Different Way of Building Web Pages</h2>
+      <p>Every day, we use websites and web applications. When we open a website, we see different elements such as tables, forms, buttons, input fields, dropdowns, menus, and other components.</p>
+      <p>Have you ever wondered how these elements are created?</p>
+      <p>Normally, developers use HTML to define the structure of a web page. They write HTML tags such as <code class="inline-code">&lt;div&gt;</code>, <code class="inline-code">&lt;table&gt;</code>, <code class="inline-code">&lt;tr&gt;</code>, <code class="inline-code">&lt;td&gt;</code>, <code class="inline-code">&lt;input&gt;</code>, <code class="inline-code">&lt;button&gt;</code>, and many more. They use JavaScript to create elements, insert data, and update the page dynamically.</p>
+      <p>This is a common way of building web applications. However, when an application contains many similar tables, forms, and other elements, developers may need to write similar HTML structures repeatedly.</p>
+      <p>For example, imagine that a developer is building a student management application. The application needs a student table, an employee table, a customer table, and several forms.</p>
+      <p>Although the information is different, many of the HTML structures are similar. The developer repeatedly creates table rows, table cells, headings, input fields, and buttons.</p>
+      <p>This raises an interesting question:</p>
+      <div class="callout">
+        <strong>What if we could describe these HTML structures once in JSON and reuse them wherever we need them?</strong>
+      </div>
+      <p>That is the main idea behind the <code class="inline-code">declarative-spec</code> repository.</p>
+    </section>
+
+    <section>
+      <h2>2. What Is declarative-spec?</h2>
+      <p><code class="inline-code">declarative-spec</code> is a lightweight, framework-free repository that provides reusable HTML DOM blueprints in plain JSON format.</p>
+      <p>Instead of directly writing every HTML structure inside JavaScript code, developers can describe the structure using JSON.</p>
+      <p>The repository contains definitions for HTML elements and reusable structures. Each definition describes what element should be created, which attributes it should have, what text it should display, and which child elements it should contain.</p>
+      <p>For example, a button can be described using a JSON object:</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>Button Blueprint</span>
+          <span>JSON</span>
+        </div>
+        <pre>{
+  "tagName": "button",
+  "textContent": "Submit",
+  "attributes": {
+    "class": "btn btn-primary"
+  }
+}</pre>
+      </div>
+      <p>This JSON describes a native HTML button.</p>
+      <p>The <code class="inline-code">tagName</code> tells us which HTML element to create.</p>
+      <p>The <code class="inline-code">textContent</code> specifies the text displayed inside the button.</p>
+      <p>The <code class="inline-code">attributes</code> object contains the HTML attributes, such as its CSS class.</p>
+      <p>A JSON-to-DOM compiler or renderer can read this definition and create the corresponding HTML DOM element.</p>
+      <p>In this approach, JSON acts as a blueprint, and the browser receives the actual HTML DOM structure after it is processed.</p>
+    </section>
+
+    <section>
+      <h2>3. Understanding the Concept Through a Real-World Example</h2>
+      <p>Imagine that you are constructing a house.</p>
+      <p>Before building the house, an architect prepares a blueprint. The blueprint explains where the rooms, doors, windows, and walls should be placed.</p>
+      <p>The construction team follows that blueprint to build the actual house.</p>
+      <p>The blueprint is not the house itself. It is a description of how the house should be constructed.</p>
+      <p>The same idea applies to <code class="inline-code">declarative-spec</code>.</p>
+      <ul>
+        <li>JSON specification = Building blueprint.</li>
+        <li>HTML tags = Building components.</li>
+        <li>JSON-to-DOM compiler = Construction process.</li>
+        <li>Browser DOM = Completed house.</li>
+      </ul>
+      <p>For example, if we want to create a table, we can describe its structure in JSON.</p>
+      <p>We don't need to manually write the complete table markup every time. We can define the table structure once and reuse it with different data.</p>
+      <p>The important idea is that we separate the description of the HTML structure from the data that will be displayed inside it.</p>
+    </section>
+
+    <section>
+      <h2>4. How Does the JSON Structure Work?</h2>
+      <p>The repository uses a declarative JSON structure to describe HTML elements.</p>
+      <p>The important properties include:</p>
+
+      <p class="story-key">tagName</p>
+      <p>Specifies the HTML element that needs to be created.</p>
+      <p>Examples: <code class="inline-code">div</code>, <code class="inline-code">table</code>, <code class="inline-code">tr</code>, <code class="inline-code">td</code>, <code class="inline-code">input</code>, and <code class="inline-code">button</code>.</p>
+
+      <p class="story-key">attributes</p>
+      <p>Defines the attributes of the HTML element.</p>
+      <p>Examples include <code class="inline-code">id</code>, <code class="inline-code">class</code>, <code class="inline-code">type</code>, <code class="inline-code">name</code>, <code class="inline-code">placeholder</code>, and <code class="inline-code">width</code>.</p>
+
+      <p class="story-key">children</p>
+      <p>Defines the child elements inside a parent element. It allows developers to create nested HTML structures.</p>
+
+      <p class="story-key">textContent</p>
+      <p>Defines the text that should appear inside an HTML element.</p>
+
+      <p>For example:</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>Nested Container Blueprint</span>
+          <span>JSON</span>
+        </div>
+        <pre>{
+  "tagName": "div",
+  "attributes": {
+    "class": "container"
+  },
+  "children": [
+    {
+      "tagName": "h2",
+      "textContent": "Student Details"
+    },
+    {
+      "tagName": "button",
+      "textContent": "Add Student",
+      "attributes": {
+        "class": "btn btn-primary"
+      }
+    }
+  ]
+}</pre>
+      </div>
+      <p>This single JSON definition describes a container with a heading and a button.</p>
+      <p>The structure is easy to read because the parent-child relationship is represented directly through JSON.</p>
+      <p>A developer can understand the intended HTML structure without first reading a large block of HTML or JavaScript.</p>
+    </section>
+
+    <section>
+      <h2>5. The Most Important Feature – Dynamic Placeholders</h2>
+      <p>One of the useful features of <code class="inline-code">declarative-spec</code> is its support for dynamic interpolation tokens.</p>
+      <p>Consider a student table.</p>
+      <p>The table may contain hundreds of students. Every row has the same structure, but the student name, age, and course are different.</p>
+      <p>Instead of creating a separate HTML definition for every student, we can create one reusable template and use placeholders.</p>
+      <p>For example:</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>Cell Placeholder</span>
+          <span>JSON</span>
+        </div>
+        <pre>{
+  "tagName": "td",
+  "textContent": "${rowValue}",
+  "attributes": {
+    "class": "py-3 px-3 text-secondary"
+  }
+}</pre>
+      </div>
+      <p>Here, <span class="token-pill">${rowValue}</span> is a placeholder.</p>
+      <p>It represents a value that can be supplied when the template is processed.</p>
+      <p>Another example:</p>
+      <div class="code-box">
+        <div class="code-head">
+          <span>Header Placeholder</span>
+          <span>JSON</span>
+        </div>
+        <pre>{
+  "tagName": "th",
+  "textContent": "${columnName}",
+  "attributes": {
+    "class": "fw-semibold"
+  }
+}</pre>
+      </div>
+      <p>Here, <span class="token-pill">${columnName}</span> represents the column name.</p>
+      <p>For example, the same template can display Student Name, Age, Course, or Address depending on the supplied value.</p>
+      <p>This makes the specification reusable.</p>
+      <p>The developer defines the structure once. A consuming compiler or application supplies the appropriate values and handles repeated data when building the final interface.</p>
+      <p>This reduces repeated markup definitions and makes the structure easier to maintain.</p>
+    </section>
+
+    <section>
+      <h2>6. Example – Building a Student Table</h2>
+      <p>Let's imagine that we are developing a student management application.</p>
+      <p>We have the following student information:</p>
+      <div class="table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Student Name</th>
+              <th style="text-align:right;">Age</th>
+              <th>Course</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Ravi</td>
+              <td style="text-align:right;">21</td>
+              <td>JavaScript</td>
+            </tr>
+            <tr>
+              <td>Kiran</td>
+              <td style="text-align:right;">22</td>
+              <td>Python</td>
+            </tr>
+            <tr>
+              <td>Suresh</td>
+              <td style="text-align:right;">20</td>
+              <td>HTML</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Normally, a developer could write HTML for the table and use JavaScript loops to create each row.</p>
+      <p>With a declarative approach, we can describe reusable table structures in JSON.</p>
+      <p>For example, we can define:</p>
+      <ul>
+        <li>A table blueprint.</li>
+        <li>A table header blueprint.</li>
+        <li>A table row blueprint.</li>
+        <li>A table cell blueprint.</li>
+      </ul>
+      <p>The header template can use <span class="token-pill">${columnName}</span>.</p>
+      <p>The cell template can use <span class="token-pill">${rowValue}</span>.</p>
+      <p>The consuming application or renderer can provide the student information and use the templates to build the required rows and cells.</p>
+      <p>The result is a normal HTML table displayed in the browser.</p>
+      <p>The benefit is that the HTML structure and the actual student data are maintained separately.</p>
+      <p>We can reuse the same structural definitions for employee information, customer information, product information, or other datasets.</p>
+    </section>
+
+    <section>
+      <h2>7. What Types of HTML Structures Are Available?</h2>
+      <p>The repository contains reusable definitions for different HTML structures.</p>
+      <p>Some examples include:</p>
+
+      <p class="story-key">Table-related structures</p>
+      <ul>
+        <li>Simple tables.</li>
+        <li>Table headers.</li>
+        <li>Table body rows.</li>
+        <li>Table cells.</li>
+        <li>Table footers.</li>
+        <li>Searchable table structures.</li>
+        <li>Sortable header structures.</li>
+      </ul>
+
+      <p class="story-key">Form-related structures</p>
+      <ul>
+        <li>Form fields.</li>
+        <li>Labels.</li>
+        <li>Input elements.</li>
+        <li>Select elements.</li>
+        <li>Datalist elements.</li>
+        <li>Options.</li>
+      </ul>
+
+      <p class="story-key">Other HTML structures</p>
+      <ul>
+        <li>Buttons.</li>
+        <li>Containers.</li>
+        <li>Divisions.</li>
+        <li>Header elements.</li>
+        <li>Navigation-related structures.</li>
+      </ul>
+
+      <p>These definitions can be explored in the repository's versioned JSON catalogues.</p>
+      <p>The purpose is to give developers a reusable starting point rather than requiring them to recreate common HTML structures from the beginning.</p>
+    </section>
+
+    <section>
+      <h2>8. How Does It Work With the Browser?</h2>
+      <p>It is important to understand that the JSON file itself is not an HTML page.</p>
+      <p>A browser does not automatically convert an arbitrary JSON blueprint into HTML DOM elements.</p>
+      <p>A compiler or renderer is needed to process the JSON specification.</p>
+      <p>The general process looks like this:</p>
+      <ol>
+        <li>The developer selects a JSON blueprint from the specification.</li>
+        <li>The application provides the required data.</li>
+        <li>The compiler or renderer processes the JSON structure.</li>
+        <li>Dynamic placeholders are resolved by the appropriate processing logic.</li>
+        <li>The resulting structure is converted into HTML DOM elements.</li>
+        <li>The browser displays the generated interface.</li>
+      </ol>
+      <p>For example, a JSON definition describing a button becomes an actual HTML button after processing.</p>
+      <p>Similarly, a JSON definition describing a table can become an actual table in the browser.</p>
+      <p>The repository describes the structures. The consuming compiler or application is responsible for processing them.</p>
+    </section>
+
+    <section>
+      <h2>9. Why Is It Framework-Free?</h2>
+      <p>Modern web development uses many frameworks and libraries, such as React, Vue, and Angular.</p>
+      <p>Each framework has its own way of describing and creating user interfaces.</p>
+      <p>The <code class="inline-code">declarative-spec</code> repository focuses on describing HTML DOM structures using plain JSON rather than requiring a particular UI framework.</p>
+      <p>This makes the specifications easier to share, inspect, serialize, and reuse.</p>
+      <p>The JSON definitions are not themselves a replacement for React, Vue, or Angular. They are framework-independent descriptions that can be processed by a suitable compiler or renderer.</p>
+      <p>The repository README also describes the specifications as engine-agnostic, with the possibility of compiling them into native DOM elements, Virtual DOM nodes, or server-side HTML strings.</p>
+    </section>
+
+    <section>
+      <h2>10. Versioning, Documentation, and Testing</h2>
+      <p>The repository maintains different versions of its JSON specifications.</p>
+      <p>For example, it contains versioned catalogues such as V3, V4, V5, V6, V7, and V8.</p>
+      <p>Each version represents an evolution of the available definitions.</p>
+      <p>The repository also provides documentation and a Monaco-based specification editor, allowing developers to explore and inspect the JSON structures.</p>
+      <p>V7 introduces a sample lab with isolated examples for individual specification entries.</p>
+      <p>According to the V7 documentation, it includes 91 top-level entries, 91 isolated sample folders, and 30 distinct HTML tag names.</p>
+      <p>Each sample demonstrates how a selected JSON specification maps to DOM elements in the browser.</p>
+      <p>These examples are structural tests. They do not automatically implement application-specific features such as sorting, data population, or form submission. Those responsibilities belong to the consuming application or renderer.</p>
+      <p>This separation makes it easier to inspect, test, and maintain individual specifications.</p>
+    </section>
+
+    <section>
+      <h2>11. Main Benefits of declarative-spec</h2>
+
+      <p class="story-key">Reusability</p>
+      <p>Define an HTML structure once and reuse it in different parts of an application.</p>
+
+      <p class="story-key">Less repeated markup</p>
+      <p>Avoid maintaining multiple copies of similar HTML definitions.</p>
+
+      <p class="story-key">Separation of structure and data</p>
+      <p>Keep the HTML blueprint separate from the actual information displayed on the page.</p>
+
+      <p class="story-key">Dynamic content</p>
+      <p>Use interpolation placeholders such as <span class="token-pill">${columnName}</span> and <span class="token-pill">${rowValue}</span> to represent changing values.</p>
+
+      <p class="story-key">Framework independence</p>
+      <p>Store the UI structure in plain JSON without depending on a specific UI framework.</p>
+
+      <p class="story-key">Easy inspection</p>
+      <p>JSON definitions are structured and can be inspected, edited, compared, and versioned.</p>
+
+      <p class="story-key">Maintainability</p>
+      <p>Changes to a reusable specification can be managed centrally and reused by applications that consume it.</p>
+    </section>
+
+    <section>
+      <h2>12. Conclusion – The Main Idea</h2>
+      <p>The main purpose of <code class="inline-code">declarative-spec</code> is to describe reusable HTML DOM structures through JSON.</p>
+      <p>Instead of repeatedly writing similar HTML markup, developers can define a blueprint once and use it in different applications and with different datasets.</p>
+      <p>The JSON specification describes the HTML element, its attributes, its text, and its child elements. Dynamic placeholders allow the consuming application or compiler to supply changing values.</p>
+      <p>A suitable JSON-to-DOM compiler or renderer processes these definitions and creates the actual HTML structure that the browser can display.</p>
+      <p>In simple words:</p>
+      <div class="callout">
+        <strong>declarative-spec is a collection of reusable HTML blueprints written in JSON. It separates the description of HTML structures from application data and allows developers to generate reusable web interfaces through a suitable compiler or renderer.</strong>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="./index.html"><i class="bi bi-arrow-left"></i> Back to Home</a>
+      <a href="./pages/table-template-flow.html">Next: Templates <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="bi bi-braces" style="color:var(--accent);"></i>
+        <span>KeshavSoft · declarative-spec</span>
+      </div>
+      <div class="footer-links">
+        <a href="../"><i class="bi bi-grid"></i><span>Study Versions</span></a>
+        <a href="../../monaco/"><i class="bi bi-code-square"></i><span>Monaco Studio</span></a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i><span>GitHub</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./copy.js"></script>
+</body>
+
+</html>
