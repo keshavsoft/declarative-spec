@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Story of declarative-spec</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark"><i class="bi bi-braces"></i></span>
+        <span>declarative-spec</span>
+        <span class="brand-tag">V3</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="./story.html" class="active"><i class="bi bi-book"></i><span>Story</span></a>
+        <a href="./pages/spec-structure.html"><i class="bi bi-braces-asterisk"></i><span>Structure</span></a>
+        <a href="./pages/examples.html"><i class="bi bi-collection"></i><span>Examples</span></a>
+        <a href="./pages/catalog.html"><i class="bi bi-grid"></i><span>Catalog</span></a>
+        <a href="./pages/usages.html"><i class="bi bi-terminal"></i><span>Usage</span></a>
+        <span class="nav-divider" aria-hidden="true"></span>
+        <a href="../../monaco/" class="nav-monaco">
+          <i class="bi bi-code-square"></i>
+          <span>Monaco</span>
+        </a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer" class="nav-icon" title="NPM Package" aria-label="NPM Package">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer" class="nav-icon" title="GitHub Repository" aria-label="GitHub Repository">
+          <i class="bi bi-github" style="font-size:15px;"></i>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container container-story story-article">
+    <div class="breadcrumb">
+      <a href="./index.html">Home</a>
+      <span>/</span>
+      <span>Story</span>
+    </div>
+
+    <h1>The Story of declarative-spec</h1>
+    <p class="story-subtitle">Why We Keep UI Blueprints in Plain JSON</p>
+
+    <section>
+      <h2>1. The Everyday Problem</h2>
+      <p>
+        Almost every web project builds the same interface pieces over and over: a data table, a header row, a form
+        field, an edit button, a card, or a dropdown list.
+      </p>
+      <p>
+        When developers write those HTML tags and CSS classes directly inside JavaScript files, every page ends up with
+        its own copy of the markup. Changing one button class or table style later means hunting through dozens of files.
+      </p>
+      <div class="callout">
+        <strong>Short Note:</strong> Keep your UI structure in one shared JSON catalogue instead of copying HTML strings
+        across your codebase.
+      </div>
+    </section>
+
+    <section>
+      <h2>2. What declarative-spec Does</h2>
+      <p>
+        <strong>declarative-spec</strong> is a focused, zero-dependency catalogue of <strong>93 reusable UI specifications</strong>
+        covering <strong>30 distinct HTML tags</strong>.
+      </p>
+      <p>
+        Each specification describes one element or small UI block—such as <code class="inline-code">tableSimple</code>,
+        <code class="inline-code">buildBodyTr</code>, <code class="inline-code">buildBodyCell</code>,
+        <code class="inline-code">cardSimple</code>, or <code class="inline-code">buildFormField</code>—using plain JSON
+        with Bootstrap utility classes and clean attributes already built in.
+      </p>
+      <ul>
+        <li><strong>Single Source of Truth:</strong> Update a class or attribute in the spec once, and every consumer gets the update.</li>
+        <li><strong>Zero Runtime Dependencies:</strong> Ships purely as JSON and lightweight ES module exports.</li>
+        <li><strong>Easy to Inspect:</strong> Every blueprint is readable, searchable, and editable inside Monaco Studio.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Short Notes on the Blueprint Format</h2>
+      <p>Every specification inside this repository uses four simple, meaningful keys:</p>
+      <ul>
+        <li><code class="inline-code">tagName</code> — Which HTML tag to describe (<code class="inline-code">table</code>, <code class="inline-code">tr</code>, <code class="inline-code">td</code>, <code class="inline-code">input</code>, <code class="inline-code">button</code>).</li>
+        <li><code class="inline-code">attributes</code> — Classes, IDs, roles, and input attributes (<code class="inline-code">class</code>, <code class="inline-code">data-role</code>, <code class="inline-code">type</code>).</li>
+        <li><code class="inline-code">textContent</code> — Static labels or dynamic placeholders like <span class="token-pill">${columnName}</span> and <span class="token-pill">${rowValue}</span>.</li>
+        <li><code class="inline-code">children</code> — Nested child specifications or empty arrays (<code class="inline-code">[]</code>) reserved for dynamic items.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>4. How One Table Blueprint Handles Any Data</h2>
+      <p>
+        Consider a student table with columns <strong>Name</strong>, <strong>Age</strong>, and <strong>Course</strong>.
+        Instead of writing separate markup for each student, <strong>declarative-spec</strong> separates the table into
+        clean, reusable parts:
+      </p>
+      <ul>
+        <li><code class="inline-code">tableSimple</code> — The outer table container with <code class="inline-code">colgroup</code>, <code class="inline-code">thead</code>, and <code class="inline-code">tbody</code> slots.</li>
+        <li><code class="inline-code">buildHeader</code> — One <code class="inline-code">&lt;th&gt;</code> template holding <span class="token-pill">${columnName}</span>.</li>
+        <li><code class="inline-code">buildBodyTr</code> — One <code class="inline-code">&lt;tr&gt;</code> row template ready to repeat for each record.</li>
+        <li><code class="inline-code">buildBodyCell</code> — One <code class="inline-code">&lt;td&gt;</code> cell template holding <span class="token-pill">${rowValue}</span>.</li>
+      </ul>
+
+      <div class="code-box">
+        <div class="code-head">
+          <span class="code-title"><i class="bi bi-filetype-json"></i><span>Table Header, Row &amp; Cell Blueprints</span></span>
+          <span>declarative-spec</span>
+        </div>
+        <pre>{
+  "buildHeader": {
+    "tagName": "th",
+    "textContent": "${columnName}",
+    "attributes": { "class": "py-3 px-3 fw-semibold text-uppercase small" }
+  },
+  "buildBodyTr": {
+    "tagName": "tr",
+    "attributes": { "class": "align-middle" },
+    "children": []
+  },
+  "buildBodyCell": {
+    "tagName": "td",
+    "textContent": "${rowValue}",
+    "attributes": { "class": "py-3 px-3 text-secondary" }
+  }
+}</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>5. Key Takeaways</h2>
+      <div class="callout" style="margin-bottom:0;">
+        <ul style="margin:0; padding-left:18px;">
+          <li><strong>Reusable:</strong> Define a table, card, or form input once and apply it to any dataset.</li>
+          <li><strong>Separated:</strong> Structure and styling stay in JSON; application data stays in your app.</li>
+          <li><strong>Flexible:</strong> Placeholders like <span class="token-pill">${columnName}</span> and <span class="token-pill">${rowValue}</span> adapt one blueprint to endless rows and fields.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="pager">
+      <a href="./index.html"><i class="bi bi-arrow-left"></i> Back to Home</a>
+      <a href="./pages/spec-structure.html">Next: Spec Structure <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <i class="bi bi-braces" style="color:var(--accent);"></i>
+        <span>KeshavSoft · declarative-spec</span>
+      </div>
+      <div class="footer-links">
+        <a href="../"><i class="bi bi-grid"></i><span>Study Versions</span></a>
+        <a href="../../monaco/"><i class="bi bi-code-square"></i><span>Monaco</span></a>
+        <a href="https://www.npmjs.com/package/declarative-spec" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M0 0v16h16V0H0zm2.5 2.5h11v11h-4v-8h-3v8h-4v-11z"/>
+          </svg>
+          <span>NPM</span>
+        </a>
+        <a href="https://github.com/keshavsoft/declarative-spec" target="_blank" rel="noopener noreferrer"><i class="bi bi-github"></i><span>GitHub</span></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./copy.js"></script>
+</body>
+
+</html>
