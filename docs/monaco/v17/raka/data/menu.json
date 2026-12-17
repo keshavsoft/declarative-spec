@@ -1,0 +1,23 @@
+[
+  {
+    "label": "Dashboard",
+    "class": "bi bi-table fs-4 d-block mx-auto mb-1",
+    "href": "#dashboard"
+  },
+  {
+    "text": "Product Inventory",
+    "href": "#inventory"
+  },
+  {
+    "text": "Customer Management",
+    "href": "#customers"
+  },
+  {
+    "text": "Analytics & Reports",
+    "href": "#analytics"
+  },
+  {
+    "text": "System Settings",
+    "href": "#settings"
+  }
+]

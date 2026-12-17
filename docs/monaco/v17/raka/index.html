@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>V5 raka</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+
+    <link href="./styles/index.css" rel="stylesheet">
+</head>
+
+<body>
+    <main class="container-fluid p-3">
+        <div class="row">
+            <div class="col-6">
+                <div class="editor-card">
+                    <div class="editor-controls">
+                        <label for="mainKeySelect" class="col-form-label">keys</label>
+                        <select id="mainKeySelect" class="form-select" aria-label="Choose a main definition key">
+                            <option value="">Choose a key…</option>
+                        </select>
+                        <button id="showSubKeysButtonId" class="btn btn-primary btn-sm" type="button">show spec</button>
+                    </div>
+                    <div id="definitionsEditor" class="editor-host definitions-editor-host"
+                        aria-label="Definitions JSON editor"></div>
+                </div>
+            </div>
+            <div class="col-6">
+                <div class="editor-card">
+                    <div class="editor-controls">
+                        <label for="mainKeySelect" class="col-form-label" id="selectedKeyId">selected key</label>
+                        <button id="renderButtonId" class="btn btn-success btn-sm" type="button">render</button>
+                    </div>
+                    <div id="selectedSpecEditor" class="editor-host definitions-editor-host"
+                        aria-label="Definitions JSON editor"></div>
+
+                </div>
+            </div>
+        </div>
+
+        <footer class="d-flex flex-wrap justify-content-between gap-2 mt-3">
+            <span id="status" class="small text-secondary" role="status">Starting Monaco…</span>
+            <span class="small text-secondary">Monaco is loaded once; each editor has its own instance and model.</span>
+        </footer>
+    </main>
+
+    <script>
+        window.require = {
+            paths: {
+                vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs'
+            }
+        };
+        window.MonacoEnvironment = {
+            getWorkerUrl: function () {
+                const workerMain = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/base/worker/workerMain.js';
+                const workerSource = "self.MonacoEnvironment = { baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/' }; importScripts('" + workerMain + "');";
+                return 'data:text/javascript;charset=utf-8,' + encodeURIComponent(workerSource);
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+
+    <script type="module" src="https://keshavsoft.github.io/json-renderers-build-simple/dist/v3/min.js"></script>
+
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>
