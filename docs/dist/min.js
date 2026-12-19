@@ -2185,6 +2185,7 @@ var e = {
 		children: [{
 			tagName: "a",
 			attributes: {
+				id: "${id}",
 				href: "${href}",
 				class: "nav-link text-white text-center"
 			},
@@ -2203,6 +2204,7 @@ var e = {
 		children: [{
 			tagName: "a",
 			attributes: {
+				id: "${id}",
 				href: "${href}",
 				class: "nav-link text-white d-flex flex-row-reverse justify-content-between align-items-center flex-lg-column text-lg-center"
 			},
@@ -2217,7 +2219,7 @@ var e = {
 	}
 }, t = {
 	name: "declarative-spec",
-	version: "1.9.1"
+	version: "1.10.1"
 }, n = (e) => {
 	typeof globalThis < "u" && (globalThis.ks ??= {}, globalThis.ks.declarative ??= {}, globalThis.ks.declarative.spec = {
 		meta: t,
