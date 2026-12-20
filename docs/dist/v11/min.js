@@ -2206,12 +2206,12 @@ var e = {
 			attributes: {
 				id: "${id}",
 				href: "${href}",
-				class: "nav-link text-white d-flex flex-row-reverse justify-content-between align-items-center flex-lg-column text-lg-center"
+				class: "nav-link text-white d-flex flex-row-reverse justify-content-between align-items-center gap-2 flex-lg-column text-lg-center"
 			},
 			children: [{
 				tagName: "i",
 				attributes: {
-					class: "${class}",
+					class: "${class} me-0 me-lg-auto ms-auto mb-0 mb-lg-1",
 					"aria-hidden": "true"
 				}
 			}, "${label}"]
